@@ -46,3 +46,6 @@ next-env.d.ts
 
 # full-resolution image backups (local only)
 /dukus-image-originals
+
+.vercel
+.env*
