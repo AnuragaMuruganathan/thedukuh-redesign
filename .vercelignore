@@ -1,0 +1,10 @@
+# Not needed at build or runtime: keeps `vercel` CLI uploads small.
+node_modules
+.next
+content/raw
+content/outline
+scripts
+*.tsbuildinfo
+design-system
+dukus-image-originals
+ui-ux-audit.html

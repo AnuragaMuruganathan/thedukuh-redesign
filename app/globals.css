@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Original Avada palette (awb-color1…8) kept intact; ink variants added only for text contrast. */
+@theme {
+  --color-white: #ffffff;
+  --color-sand: #f5efe4;
+  --color-mist: #f2f3f5;
+  --color-line: #e2e2e2;
+  --color-stone: #a8abb4;
+  --color-saffron: #fba800;
+  --color-saffron-soft: #fff4dc;
+  --color-saffron-ink: #8a5a00;
+  --color-text: #333333;
+  --color-night: #212934;
+  --color-night-2: #2a3441;
+  --color-black: #030303;
+
+  --font-heading: var(--font-oswald), Arial, Helvetica, sans-serif;
+  --font-body: var(--font-open-sans), Arial, Helvetica, sans-serif;
+  --font-ui: var(--font-open-sans), Arial, Helvetica, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-night);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-saffron);
+  color: var(--color-night);
+}
+
+/* Scroll reveal (class toggled by <Reveal>). Scoped to .js so content stays visible without JavaScript. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms var(--ease-out-soft), transform 700ms var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.hero-zoom {
+  animation: hero-zoom 9s var(--ease-out-soft) both;
+}
+
+/* Lift the WhatsApp button above the mobile booking bar on pages that have one. */
+@media (max-width: 1023px) {
+  body:has(.mobile-book-bar) .wa-fab { bottom: calc(88px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-zoom { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
